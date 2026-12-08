@@ -62,6 +62,13 @@ def logloss(p, issue):
     return -math.log(max(p[ISSUES.index(issue)], EPS))
 
 
+def rps(p, issue):
+    """Ranked Probability Score : tient compte de l'ordre 1 < N < 2 (annoncer 1 quand c'est N coûte moins que quand c'est 2).
+    0 = parfait, 1 = pire. Mesure de référence pour les prévisions 1N2 (Constantinou et Fenton, 2012)."""
+    o = [float(x == issue) for x in ISSUES]
+    return ((p[0] - o[0]) ** 2 + (p[0] + p[1] - o[0] - o[1]) ** 2) / 2
+
+
 def moyenne(xs):
     return sum(xs) / len(xs) if xs else float("nan")
 
@@ -131,11 +138,15 @@ def main():
         series[nom] = {
             "brier": [brier(m[cle], m["issue"]) for m in matchs],
             "logloss": [logloss(m[cle], m["issue"]) for m in matchs],
+            "rps": [rps(m[cle], m["issue"]) for m in matchs],
         }
     brier_unif = moyenne([brier(uniforme, m["issue"]) for m in matchs])
+    rps_unif = moyenne([rps(uniforme, m["issue"]) for m in matchs])
 
     diffs = [a - b for a, b in zip(series["Modèle"]["brier"], series["Marché"]["brier"])]
     bas, haut = ic_bootstrap(diffs)
+    diffs_rps = [a - b for a, b in zip(series["Modèle"]["rps"], series["Marché"]["rps"])]
+    bas_rps, haut_rps = ic_bootstrap(diffs_rps)
     retenus = [m for m in matchs if m["retenu"]]
 
     SORTIE.mkdir(exist_ok=True)
@@ -146,16 +157,19 @@ def main():
         "",
         f"Généré le {date.today():%d/%m/%Y} par `evaluer.py` sur {n} matchs joués.",
         "",
-        "| Série | Brier (↓) | Log-loss (↓) | Brier skill vs 1/3 |",
-        "|---|---|---|---|",
+        "| Série | Brier (↓) | RPS (↓) | Log-loss (↓) | Brier skill vs 1/3 |",
+        "|---|---|---|---|---|",
     ]
     for nom, s in series.items():
         b = moyenne(s["brier"])
-        md.append(f"| {nom} | {b:.4f} | {moyenne(s['logloss']):.4f} | {1 - b / brier_unif:+.1%} |")
-    md.append(f"| Uniforme (1/3 partout) | {brier_unif:.4f} | {math.log(3):.4f} | 0 |")
+        md.append(f"| {nom} | {b:.4f} | {moyenne(s['rps']):.4f} | {moyenne(s['logloss']):.4f} | {1 - b / brier_unif:+.1%} |")
+    md.append(f"| Uniforme (1/3 partout) | {brier_unif:.4f} | {rps_unif:.4f} | {math.log(3):.4f} | 0 |")
     md += [
         "",
         f"**Modèle − marché (Brier)** : {moyenne(diffs):+.4f}, IC 95 % bootstrap [{bas:+.4f} ; {haut:+.4f}].",
+        "",
+        f"**Modèle − marché (RPS)** : {moyenne(diffs_rps):+.4f}, IC 95 % bootstrap [{bas_rps:+.4f} ; {haut_rps:+.4f}].",
+        "",
         "Négatif = le modèle fait mieux que le marché. Si l'intervalle contient 0, la différence n'est pas significative.",
         "",
         "## Choix principal",

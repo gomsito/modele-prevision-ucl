@@ -16,6 +16,7 @@ Le détail des versions de la méthode est dans [CRITERES.md](CRITERES.md).
 ## Mesures
 
 - **Brier multiclasse** : somme des écarts au carré entre probabilités et issue (0 = parfait, 0,667 = 1/3 partout).
+- **RPS (Ranked Probability Score)** : mesure de référence du 1N2, qui tient compte de l'ordre des issues : se tromper entre 1 et N coûte moins qu'entre 1 et 2.
 - **Log-loss** : pénalise fortement les certitudes ratées.
 - **Brier skill score** : gain relatif par rapport à une prévision naïve 1/3, 1/3, 1/3.
 - **Modèle − marché** : différence de Brier match par match, avec un intervalle de confiance à 95 % par bootstrap.

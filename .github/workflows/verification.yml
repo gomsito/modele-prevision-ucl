@@ -1,0 +1,27 @@
+name: Vérification
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Le passé de l'archive n'a pas été réécrit
+        env:
+          AVANT: ${{ github.event.before }}
+        run: python verifier_archive.py "$AVANT"
+      - name: Les résultats publiés correspondent à l'archive
+        run: |
+          python evaluer.py
+          git diff --exit-code -I '^Généré le' -- resultats/
