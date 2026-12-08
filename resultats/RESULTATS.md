@@ -1,6 +1,6 @@
 # Résultats
 
-Généré le 26/11/2026 par `evaluer.py` sur 54 matchs joués.
+Généré le 08/12/2026 par `evaluer.py` sur 54 matchs joués.
 
 | Série | Brier (↓) | RPS (↓) | Log-loss (↓) | Brier skill vs 1/3 |
 |---|---|---|---|---|
