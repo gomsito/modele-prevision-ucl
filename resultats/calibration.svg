@@ -14,18 +14,18 @@
 <text x="42" y="134.0" text-anchor="end">0.8</text>
 <text x="450.0" y="468" text-anchor="middle">1.0</text>
 <text x="42" y="54.0" text-anchor="end">1.0</text>
-<polyline fill="none" stroke="#999" stroke-width="2" points="101.4,404.7 156.4,389.0 252.8,133.3 327.9,176.3 399.8,50.0"/>
-<circle cx="101.4" cy="404.7" r="10.280109889280517" fill="#999" fill-opacity="0.6"/>
-<circle cx="156.4" cy="389.0" r="10.681145747868609" fill="#999" fill-opacity="0.6"/>
-<circle cx="252.8" cy="133.3" r="7.898979485566356" fill="#999" fill-opacity="0.6"/>
-<circle cx="327.9" cy="176.3" r="7.358898943540674" fill="#999" fill-opacity="0.6"/>
-<circle cx="399.8" cy="50.0" r="5.645751311064591" fill="#999" fill-opacity="0.6"/>
-<polyline fill="none" stroke="#1f5fbf" stroke-width="2" points="101.0,402.9 156.1,391.0 252.7,130.0 329.1,183.3 398.1,50.0"/>
-<circle cx="101.0" cy="402.9" r="10.14142842854285" fill="#1f5fbf" fill-opacity="0.6"/>
-<circle cx="156.1" cy="391.0" r="10.810249675906654" fill="#1f5fbf" fill-opacity="0.6"/>
-<circle cx="252.7" cy="130.0" r="8.0" fill="#1f5fbf" fill-opacity="0.6"/>
-<circle cx="329.1" cy="183.3" r="7.242640687119285" fill="#1f5fbf" fill-opacity="0.6"/>
-<circle cx="398.1" cy="50.0" r="5.645751311064591" fill="#1f5fbf" fill-opacity="0.6"/>
+<polyline fill="none" stroke="#999" stroke-width="2" points="100.8,401.7 156.7,378.8 251.2,146.6 326.6,190.0 394.4,94.4"/>
+<circle cx="100.8" cy="401.7" r="10.615773105863909" fill="#999" fill-opacity="0.6"/>
+<circle cx="156.7" cy="378.8" r="11.54400374531753" fill="#999" fill-opacity="0.6"/>
+<circle cx="251.2" cy="146.6" r="8.385164807134505" fill="#999" fill-opacity="0.6"/>
+<circle cx="326.6" cy="190.0" r="7.47213595499958" fill="#999" fill-opacity="0.6"/>
+<circle cx="394.4" cy="94.4" r="6.0" fill="#999" fill-opacity="0.6"/>
+<polyline fill="none" stroke="#1f5fbf" stroke-width="2" points="100.4,400.0 156.4,380.7 251.2,143.3 327.7,197.4 393.0,94.4"/>
+<circle cx="100.4" cy="400.0" r="10.483314773547882" fill="#1f5fbf" fill-opacity="0.6"/>
+<circle cx="156.4" cy="380.7" r="11.660254037844387" fill="#1f5fbf" fill-opacity="0.6"/>
+<circle cx="251.2" cy="143.3" r="8.477225575051662" fill="#1f5fbf" fill-opacity="0.6"/>
+<circle cx="327.7" cy="197.4" r="7.358898943540674" fill="#1f5fbf" fill-opacity="0.6"/>
+<circle cx="393.0" cy="94.4" r="6.0" fill="#1f5fbf" fill-opacity="0.6"/>
 <text x="250.0" y="488" text-anchor="middle">Probabilité prévue</text>
 <text x="14" y="250.0" text-anchor="middle" transform="rotate(-90 14 250.0)">Fréquence observée</text>
 <text x="60" y="70" fill="#1f5fbf">● modèle</text>
